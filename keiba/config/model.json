@@ -1,10 +1,10 @@
 {
- "auc": 0.7723577499851695,
+ "auc": 0.7719955854147177,
  "best_iteration": 119,
- "train_rows": 183739,
- "valid_rows": 11609,
+ "train_rows": 184064,
+ "valid_rows": 11934,
  "valid_from": "2026-08-29",
- "trained_through": "2026-11-28",
+ "trained_through": "2026-11-29",
  "features": [
   "h_runs",
   "h_place_rate",
