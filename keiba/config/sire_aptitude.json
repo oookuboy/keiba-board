@@ -16,9 +16,9 @@
    "win_rate": 0.13
   },
   "ダ:sprint": {
-   "place_rate": 0.3175,
-   "runs": 189,
-   "win_rate": 0.127
+   "place_rate": 0.3158,
+   "runs": 190,
+   "win_rate": 0.1263
   },
   "芝:long": {
    "place_rate": 0.0,
@@ -191,9 +191,9 @@
    "win_rate": 0.2
   },
   "ダ:sprint": {
-   "place_rate": 0.1667,
-   "runs": 6,
-   "win_rate": 0.0
+   "place_rate": 0.2857,
+   "runs": 7,
+   "win_rate": 0.1429
   },
   "芝:middle": {
    "place_rate": 0.0,
@@ -363,9 +363,9 @@
    "win_rate": 0.0
   },
   "ダ:mile": {
-   "place_rate": 0.4167,
-   "runs": 36,
-   "win_rate": 0.1389
+   "place_rate": 0.4054,
+   "runs": 37,
+   "win_rate": 0.1351
   },
   "ダ:sprint": {
    "place_rate": 0.1429,
@@ -666,9 +666,9 @@
    "win_rate": 0.0
   },
   "ダ:mile": {
-   "place_rate": 0.375,
-   "runs": 24,
-   "win_rate": 0.1667
+   "place_rate": 0.36,
+   "runs": 25,
+   "win_rate": 0.16
   },
   "ダ:sprint": {
    "place_rate": 0.3333,
@@ -703,9 +703,9 @@
    "win_rate": 0.0769
   },
   "ダ:mile": {
-   "place_rate": 0.359,
-   "runs": 117,
-   "win_rate": 0.1197
+   "place_rate": 0.3559,
+   "runs": 118,
+   "win_rate": 0.1186
   },
   "ダ:sprint": {
    "place_rate": 0.4219,
@@ -890,9 +890,9 @@
    "win_rate": 0.0
   },
   "ダ:mile": {
-   "place_rate": 0.5385,
-   "runs": 13,
-   "win_rate": 0.1538
+   "place_rate": 0.5714,
+   "runs": 14,
+   "win_rate": 0.1429
   },
   "ダ:sprint": {
    "place_rate": 0.5517,
@@ -1659,9 +1659,9 @@
    "win_rate": 0.0909
   },
   "芝:sprint": {
-   "place_rate": 0.5556,
-   "runs": 9,
-   "win_rate": 0.2222
+   "place_rate": 0.5,
+   "runs": 10,
+   "win_rate": 0.2
   }
  },
  "Speightstown (米)": {
@@ -1718,9 +1718,9 @@
    "win_rate": 0.0
   },
   "芝:sprint": {
-   "place_rate": 0.4828,
-   "runs": 29,
-   "win_rate": 0.1379
+   "place_rate": 0.5,
+   "runs": 30,
+   "win_rate": 0.1667
   }
  },
  "Study of Man (愛)": {
@@ -2282,9 +2282,9 @@
    "win_rate": 0.1076
   },
   "ダ:sprint": {
-   "place_rate": 0.215,
-   "runs": 107,
-   "win_rate": 0.0654
+   "place_rate": 0.213,
+   "runs": 108,
+   "win_rate": 0.0648
   },
   "芝:long": {
    "place_rate": 0.36,
@@ -2302,9 +2302,9 @@
    "win_rate": 0.1
   },
   "芝:sprint": {
-   "place_rate": 0.241,
-   "runs": 195,
-   "win_rate": 0.1179
+   "place_rate": 0.2398,
+   "runs": 196,
+   "win_rate": 0.1173
   },
   "障:long": {
    "place_rate": 0.5,
@@ -2329,9 +2329,9 @@
    "win_rate": 0.0278
   },
   "芝:long": {
-   "place_rate": 0.25,
-   "runs": 4,
-   "win_rate": 0.25
+   "place_rate": 0.2,
+   "runs": 5,
+   "win_rate": 0.2
   },
   "芝:middle": {
    "place_rate": 0.1364,
@@ -2386,8 +2386,8 @@
    "win_rate": 0.0
   },
   "芝:mile": {
-   "place_rate": 0.0,
-   "runs": 26,
+   "place_rate": 0.037,
+   "runs": 27,
    "win_rate": 0.0
   },
   "芝:sprint": {
@@ -2423,9 +2423,9 @@
    "win_rate": 0.0439
   },
   "芝:long": {
-   "place_rate": 0.8,
-   "runs": 5,
-   "win_rate": 0.4
+   "place_rate": 0.6667,
+   "runs": 6,
+   "win_rate": 0.3333
   },
   "芝:middle": {
    "place_rate": 0.1695,
@@ -2544,14 +2544,14 @@
    "win_rate": 0.0488
   },
   "ダ:mile": {
-   "place_rate": 0.165,
-   "runs": 394,
-   "win_rate": 0.0482
+   "place_rate": 0.1646,
+   "runs": 395,
+   "win_rate": 0.0481
   },
   "ダ:sprint": {
-   "place_rate": 0.1275,
-   "runs": 345,
-   "win_rate": 0.0348
+   "place_rate": 0.1272,
+   "runs": 346,
+   "win_rate": 0.0347
   },
   "芝:long": {
    "place_rate": 0.1818,
@@ -2596,9 +2596,9 @@
    "win_rate": 0.0291
   },
   "ダ:sprint": {
-   "place_rate": 0.1677,
-   "runs": 167,
-   "win_rate": 0.0778
+   "place_rate": 0.1667,
+   "runs": 168,
+   "win_rate": 0.0774
   },
   "芝:long": {
    "place_rate": 0.1429,
@@ -2771,9 +2771,9 @@
    "win_rate": 0.0
   },
   "ダ:mile": {
-   "place_rate": 0.1952,
-   "runs": 420,
-   "win_rate": 0.0452
+   "place_rate": 0.1948,
+   "runs": 421,
+   "win_rate": 0.0451
   },
   "ダ:sprint": {
    "place_rate": 0.2033,
@@ -2796,9 +2796,9 @@
    "win_rate": 0.0873
   },
   "芝:sprint": {
-   "place_rate": 0.2404,
-   "runs": 574,
-   "win_rate": 0.0662
+   "place_rate": 0.24,
+   "runs": 575,
+   "win_rate": 0.0661
   },
   "障:long": {
    "place_rate": 0.2083,
@@ -2818,9 +2818,9 @@
    "win_rate": 0.2
   },
   "ダ:mile": {
-   "place_rate": 0.0746,
-   "runs": 67,
-   "win_rate": 0.0299
+   "place_rate": 0.0882,
+   "runs": 68,
+   "win_rate": 0.0441
   },
   "ダ:sprint": {
    "place_rate": 0.0909,
@@ -2855,19 +2855,19 @@
    "win_rate": 0.2857
   },
   "ダ:mile": {
-   "place_rate": 0.2778,
-   "runs": 36,
-   "win_rate": 0.0556
+   "place_rate": 0.2703,
+   "runs": 37,
+   "win_rate": 0.0541
   },
   "ダ:sprint": {
-   "place_rate": 0.283,
-   "runs": 53,
-   "win_rate": 0.0566
+   "place_rate": 0.2778,
+   "runs": 54,
+   "win_rate": 0.0556
   },
   "芝:middle": {
-   "place_rate": 0.2917,
-   "runs": 24,
-   "win_rate": 0.125
+   "place_rate": 0.28,
+   "runs": 25,
+   "win_rate": 0.12
   },
   "芝:mile": {
    "place_rate": 0.3274,
@@ -2875,9 +2875,9 @@
    "win_rate": 0.1239
   },
   "芝:sprint": {
-   "place_rate": 0.2075,
-   "runs": 106,
-   "win_rate": 0.0849
+   "place_rate": 0.2056,
+   "runs": 107,
+   "win_rate": 0.0841
   }
  },
  "ウィルテイクチャージ": {
@@ -2976,9 +2976,9 @@
    "win_rate": 0.0784
   },
   "芝:middle": {
-   "place_rate": 0.1927,
-   "runs": 192,
-   "win_rate": 0.026
+   "place_rate": 0.1907,
+   "runs": 194,
+   "win_rate": 0.0258
   },
   "芝:mile": {
    "place_rate": 0.2244,
@@ -3186,9 +3186,9 @@
    "win_rate": 0.0916
   },
   "ダ:sprint": {
-   "place_rate": 0.2156,
-   "runs": 473,
-   "win_rate": 0.0677
+   "place_rate": 0.2152,
+   "runs": 474,
+   "win_rate": 0.0675
   },
   "芝:long": {
    "place_rate": 0.0,
@@ -3290,9 +3290,9 @@
    "win_rate": 0.1038
   },
   "芝:sprint": {
-   "place_rate": 0.1894,
-   "runs": 639,
-   "win_rate": 0.0657
+   "place_rate": 0.1891,
+   "runs": 640,
+   "win_rate": 0.0656
   },
   "障:long": {
    "place_rate": 0.2584,
@@ -3312,14 +3312,14 @@
    "win_rate": 0.0
   },
   "芝:middle": {
-   "place_rate": 0.5625,
-   "runs": 32,
-   "win_rate": 0.2188
+   "place_rate": 0.5758,
+   "runs": 33,
+   "win_rate": 0.2121
   },
   "芝:mile": {
-   "place_rate": 0.4667,
-   "runs": 90,
-   "win_rate": 0.1778
+   "place_rate": 0.4674,
+   "runs": 92,
+   "win_rate": 0.1739
   },
   "芝:sprint": {
    "place_rate": 0.5,
@@ -3399,7 +3399,7 @@
   },
   "ダ:sprint": {
    "place_rate": 0.0,
-   "runs": 3,
+   "runs": 4,
    "win_rate": 0.0
   },
   "芝:mile": {
@@ -3450,9 +3450,9 @@
    "win_rate": 0.056
   },
   "芝:sprint": {
-   "place_rate": 0.1574,
-   "runs": 305,
-   "win_rate": 0.0492
+   "place_rate": 0.1569,
+   "runs": 306,
+   "win_rate": 0.049
   },
   "障:long": {
    "place_rate": 0.4253,
@@ -3538,9 +3538,9 @@
    "win_rate": 0.1111
   },
   "ダ:sprint": {
-   "place_rate": 0.1739,
-   "runs": 23,
-   "win_rate": 0.087
+   "place_rate": 0.1667,
+   "runs": 24,
+   "win_rate": 0.0833
   },
   "芝:long": {
    "place_rate": 0.0,
@@ -3632,9 +3632,9 @@
    "win_rate": 0.0612
   },
   "ダ:sprint": {
-   "place_rate": 0.2005,
-   "runs": 439,
-   "win_rate": 0.0661
+   "place_rate": 0.2,
+   "runs": 440,
+   "win_rate": 0.0659
   },
   "芝:long": {
    "place_rate": 0.0,
@@ -3721,9 +3721,9 @@
    "win_rate": 0.1087
   },
   "ダ:mile": {
-   "place_rate": 0.3047,
-   "runs": 1060,
-   "win_rate": 0.1198
+   "place_rate": 0.3044,
+   "runs": 1061,
+   "win_rate": 0.1197
   },
   "ダ:sprint": {
    "place_rate": 0.209,
@@ -3731,9 +3731,9 @@
    "win_rate": 0.0876
   },
   "芝:long": {
-   "place_rate": 0.3429,
-   "runs": 417,
-   "win_rate": 0.1271
+   "place_rate": 0.3445,
+   "runs": 418,
+   "win_rate": 0.1268
   },
   "芝:middle": {
    "place_rate": 0.3142,
@@ -3741,9 +3741,9 @@
    "win_rate": 0.1236
   },
   "芝:mile": {
-   "place_rate": 0.3091,
-   "runs": 1323,
-   "win_rate": 0.127
+   "place_rate": 0.3092,
+   "runs": 1326,
+   "win_rate": 0.1267
   },
   "芝:sprint": {
    "place_rate": 0.2278,
@@ -3805,9 +3805,9 @@
    "win_rate": 0.0952
   },
   "ダ:mile": {
-   "place_rate": 0.295,
-   "runs": 461,
-   "win_rate": 0.1128
+   "place_rate": 0.2965,
+   "runs": 462,
+   "win_rate": 0.1126
   },
   "ダ:sprint": {
    "place_rate": 0.1588,
@@ -3820,9 +3820,9 @@
    "win_rate": 0.1309
   },
   "芝:middle": {
-   "place_rate": 0.341,
-   "runs": 654,
-   "win_rate": 0.1437
+   "place_rate": 0.342,
+   "runs": 655,
+   "win_rate": 0.1435
   },
   "芝:mile": {
    "place_rate": 0.3154,
@@ -4104,9 +4104,9 @@
    "win_rate": 0.1089
   },
   "ダ:sprint": {
-   "place_rate": 0.1667,
-   "runs": 126,
-   "win_rate": 0.0476
+   "place_rate": 0.1654,
+   "runs": 127,
+   "win_rate": 0.0472
   },
   "芝:long": {
    "place_rate": 0.0,
@@ -4373,9 +4373,9 @@
    "win_rate": 0.1538
   },
   "芝:middle": {
-   "place_rate": 0.2059,
-   "runs": 68,
-   "win_rate": 0.0735
+   "place_rate": 0.2029,
+   "runs": 69,
+   "win_rate": 0.0725
   },
   "芝:mile": {
    "place_rate": 0.2985,
@@ -4501,9 +4501,9 @@
    "win_rate": 0.0455
   },
   "ダ:mile": {
-   "place_rate": 0.1584,
-   "runs": 543,
-   "win_rate": 0.0626
+   "place_rate": 0.1578,
+   "runs": 545,
+   "win_rate": 0.0624
   },
   "ダ:sprint": {
    "place_rate": 0.1773,
@@ -4543,9 +4543,9 @@
    "win_rate": 0.125
   },
   "ダ:mile": {
-   "place_rate": 0.3053,
-   "runs": 95,
-   "win_rate": 0.1263
+   "place_rate": 0.3125,
+   "runs": 96,
+   "win_rate": 0.125
   },
   "ダ:sprint": {
    "place_rate": 0.3913,
@@ -4563,9 +4563,9 @@
    "win_rate": 0.1283
   },
   "芝:mile": {
-   "place_rate": 0.3233,
-   "runs": 300,
-   "win_rate": 0.0967
+   "place_rate": 0.3224,
+   "runs": 304,
+   "win_rate": 0.0954
   },
   "芝:sprint": {
    "place_rate": 0.2745,
@@ -4743,14 +4743,14 @@
    "win_rate": 0.0564
   },
   "芝:middle": {
-   "place_rate": 0.2204,
-   "runs": 1266,
-   "win_rate": 0.0671
+   "place_rate": 0.22,
+   "runs": 1268,
+   "win_rate": 0.067
   },
   "芝:mile": {
-   "place_rate": 0.1836,
-   "runs": 697,
-   "win_rate": 0.0445
+   "place_rate": 0.1831,
+   "runs": 699,
+   "win_rate": 0.0443
   },
   "芝:sprint": {
    "place_rate": 0.0769,
@@ -4775,14 +4775,14 @@
    "win_rate": 0.0588
   },
   "ダ:mile": {
-   "place_rate": 0.2798,
-   "runs": 336,
-   "win_rate": 0.0982
+   "place_rate": 0.2789,
+   "runs": 337,
+   "win_rate": 0.0979
   },
   "ダ:sprint": {
-   "place_rate": 0.1856,
-   "runs": 334,
-   "win_rate": 0.0569
+   "place_rate": 0.1845,
+   "runs": 336,
+   "win_rate": 0.0565
   },
   "芝:long": {
    "place_rate": 0.0,
@@ -4980,9 +4980,9 @@
    "win_rate": 0.0305
   },
   "芝:mile": {
-   "place_rate": 0.1352,
-   "runs": 466,
-   "win_rate": 0.0429
+   "place_rate": 0.1349,
+   "runs": 467,
+   "win_rate": 0.0428
   },
   "芝:sprint": {
    "place_rate": 0.1245,
@@ -5077,7 +5077,7 @@
  "サリオス": {
   "ダ:mile": {
    "place_rate": 0.0,
-   "runs": 9,
+   "runs": 10,
    "win_rate": 0.0
   },
   "ダ:sprint": {
@@ -5091,9 +5091,9 @@
    "win_rate": 0.2222
   },
   "芝:mile": {
-   "place_rate": 0.3333,
-   "runs": 45,
-   "win_rate": 0.0667
+   "place_rate": 0.3261,
+   "runs": 46,
+   "win_rate": 0.0652
   },
   "芝:sprint": {
    "place_rate": 0.3333,
@@ -5145,14 +5145,14 @@
    "win_rate": 0.125
   },
   "ダ:mile": {
-   "place_rate": 0.2485,
-   "runs": 491,
-   "win_rate": 0.0998
+   "place_rate": 0.25,
+   "runs": 492,
+   "win_rate": 0.1016
   },
   "ダ:sprint": {
-   "place_rate": 0.1995,
-   "runs": 416,
-   "win_rate": 0.0745
+   "place_rate": 0.199,
+   "runs": 417,
+   "win_rate": 0.0743
   },
   "芝:long": {
    "place_rate": 0.0,
@@ -5170,9 +5170,9 @@
    "win_rate": 0.0265
   },
   "芝:sprint": {
-   "place_rate": 0.184,
-   "runs": 163,
-   "win_rate": 0.0798
+   "place_rate": 0.1829,
+   "runs": 164,
+   "win_rate": 0.0793
   },
   "障:long": {
    "place_rate": 0.6667,
@@ -5192,9 +5192,9 @@
    "win_rate": 0.125
   },
   "ダ:mile": {
-   "place_rate": 0.1694,
-   "runs": 248,
-   "win_rate": 0.0605
+   "place_rate": 0.168,
+   "runs": 250,
+   "win_rate": 0.06
   },
   "ダ:sprint": {
    "place_rate": 0.1899,
@@ -5340,9 +5340,9 @@
    "win_rate": 0.1346
   },
   "芝:mile": {
-   "place_rate": 0.3846,
-   "runs": 130,
-   "win_rate": 0.1692
+   "place_rate": 0.3817,
+   "runs": 131,
+   "win_rate": 0.1679
   },
   "芝:sprint": {
    "place_rate": 0.2973,
@@ -5370,6 +5370,11 @@
    "place_rate": 0.2511,
    "runs": 892,
    "win_rate": 0.083
+  },
+  "芝:long": {
+   "place_rate": 0.0,
+   "runs": 1,
+   "win_rate": 0.0
   },
   "芝:middle": {
    "place_rate": 0.0,
@@ -5441,14 +5446,14 @@
    "win_rate": 0.0
   },
   "ダ:mile": {
-   "place_rate": 0.177,
-   "runs": 356,
-   "win_rate": 0.0478
+   "place_rate": 0.1793,
+   "runs": 357,
+   "win_rate": 0.0476
   },
   "ダ:sprint": {
-   "place_rate": 0.2083,
-   "runs": 504,
-   "win_rate": 0.0595
+   "place_rate": 0.2095,
+   "runs": 506,
+   "win_rate": 0.0613
   },
   "芝:long": {
    "place_rate": 0.0526,
@@ -5579,14 +5584,14 @@
    "win_rate": 0.0286
   },
   "ダ:mile": {
-   "place_rate": 0.196,
-   "runs": 347,
-   "win_rate": 0.0749
+   "place_rate": 0.1954,
+   "runs": 348,
+   "win_rate": 0.0747
   },
   "ダ:sprint": {
-   "place_rate": 0.1671,
-   "runs": 419,
-   "win_rate": 0.0525
+   "place_rate": 0.1667,
+   "runs": 420,
+   "win_rate": 0.0524
   },
   "芝:long": {
    "place_rate": 0.2364,
@@ -5705,9 +5710,9 @@
    "win_rate": 0.0792
   },
   "ダ:sprint": {
-   "place_rate": 0.2461,
-   "runs": 386,
-   "win_rate": 0.0699
+   "place_rate": 0.2481,
+   "runs": 387,
+   "win_rate": 0.0698
   },
   "芝:long": {
    "place_rate": 0.2593,
@@ -5841,9 +5846,9 @@
    "win_rate": 0.0182
   },
   "芝:sprint": {
-   "place_rate": 0.1732,
-   "runs": 179,
-   "win_rate": 0.0615
+   "place_rate": 0.1722,
+   "runs": 180,
+   "win_rate": 0.0611
   },
   "障:long": {
    "place_rate": 0.3889,
@@ -6262,9 +6267,9 @@
    "win_rate": 0.0
   },
   "ダ:mile": {
-   "place_rate": 0.1698,
-   "runs": 159,
-   "win_rate": 0.0629
+   "place_rate": 0.1677,
+   "runs": 161,
+   "win_rate": 0.0621
   },
   "ダ:sprint": {
    "place_rate": 0.1942,
@@ -6272,9 +6277,9 @@
    "win_rate": 0.0728
   },
   "芝:long": {
-   "place_rate": 0.2131,
-   "runs": 61,
-   "win_rate": 0.1148
+   "place_rate": 0.2258,
+   "runs": 62,
+   "win_rate": 0.129
   },
   "芝:middle": {
    "place_rate": 0.2895,
@@ -6287,9 +6292,9 @@
    "win_rate": 0.0854
   },
   "芝:sprint": {
-   "place_rate": 0.1846,
-   "runs": 260,
-   "win_rate": 0.0654
+   "place_rate": 0.1839,
+   "runs": 261,
+   "win_rate": 0.0651
   },
   "障:long": {
    "place_rate": 0.4286,
@@ -6469,9 +6474,9 @@
    "win_rate": 0.0
   },
   "ダ:sprint": {
-   "place_rate": 0.087,
-   "runs": 23,
-   "win_rate": 0.0435
+   "place_rate": 0.08,
+   "runs": 25,
+   "win_rate": 0.04
   },
   "芝:middle": {
    "place_rate": 0.0,
@@ -6548,9 +6553,9 @@
    "win_rate": 0.0556
   },
   "ダ:sprint": {
-   "place_rate": 0.1927,
-   "runs": 358,
-   "win_rate": 0.0559
+   "place_rate": 0.1917,
+   "runs": 360,
+   "win_rate": 0.0556
   },
   "芝:long": {
    "place_rate": 0.1667,
@@ -6800,9 +6805,9 @@
    "win_rate": 0.0
   },
   "芝:middle": {
-   "place_rate": 0.2333,
-   "runs": 30,
-   "win_rate": 0.1
+   "place_rate": 0.2258,
+   "runs": 31,
+   "win_rate": 0.0968
   },
   "芝:mile": {
    "place_rate": 0.1416,
@@ -6906,14 +6911,14 @@
    "win_rate": 0.0625
   },
   "ダ:mile": {
-   "place_rate": 0.2699,
-   "runs": 415,
-   "win_rate": 0.0819
+   "place_rate": 0.2692,
+   "runs": 416,
+   "win_rate": 0.0817
   },
   "ダ:sprint": {
-   "place_rate": 0.2773,
-   "runs": 642,
-   "win_rate": 0.1262
+   "place_rate": 0.2768,
+   "runs": 643,
+   "win_rate": 0.126
   },
   "芝:long": {
    "place_rate": 0.0,
@@ -6990,8 +6995,8 @@
  },
  "チュウワウィザード": {
   "ダ:mile": {
-   "place_rate": 0.0385,
-   "runs": 26,
+   "place_rate": 0.037,
+   "runs": 27,
    "win_rate": 0.0
   },
   "ダ:sprint": {
@@ -7242,9 +7247,9 @@
    "win_rate": 0.0435
   },
   "ダ:mile": {
-   "place_rate": 0.2125,
-   "runs": 546,
-   "win_rate": 0.0751
+   "place_rate": 0.2131,
+   "runs": 549,
+   "win_rate": 0.0747
   },
   "ダ:sprint": {
    "place_rate": 0.2051,
@@ -7817,13 +7822,13 @@
    "win_rate": 0.1189
   },
   "ダ:mile": {
-   "place_rate": 0.2719,
-   "runs": 1504,
-   "win_rate": 0.0971
+   "place_rate": 0.2716,
+   "runs": 1506,
+   "win_rate": 0.0969
   },
   "ダ:sprint": {
-   "place_rate": 0.2703,
-   "runs": 1332,
+   "place_rate": 0.2708,
+   "runs": 1333,
    "win_rate": 0.0983
   },
   "芝:long": {
@@ -7901,9 +7906,9 @@
    "win_rate": 0.1591
   },
   "ダ:mile": {
-   "place_rate": 0.3676,
-   "runs": 525,
-   "win_rate": 0.1714
+   "place_rate": 0.3662,
+   "runs": 527,
+   "win_rate": 0.1708
   },
   "ダ:sprint": {
    "place_rate": 0.3768,
@@ -8064,9 +8069,9 @@
    "win_rate": 0.0909
   },
   "ダ:mile": {
-   "place_rate": 0.2624,
-   "runs": 545,
-   "win_rate": 0.0936
+   "place_rate": 0.2619,
+   "runs": 546,
+   "win_rate": 0.0934
   },
   "ダ:sprint": {
    "place_rate": 0.2593,
@@ -8338,9 +8343,9 @@
    "win_rate": 0.0778
   },
   "芝:long": {
-   "place_rate": 0.1922,
-   "runs": 281,
-   "win_rate": 0.0605
+   "place_rate": 0.195,
+   "runs": 282,
+   "win_rate": 0.0603
   },
   "芝:middle": {
    "place_rate": 0.2465,
@@ -8427,14 +8432,14 @@
    "win_rate": 0.08
   },
   "芝:mile": {
-   "place_rate": 0.2286,
-   "runs": 761,
-   "win_rate": 0.071
+   "place_rate": 0.2283,
+   "runs": 762,
+   "win_rate": 0.0709
   },
   "芝:sprint": {
-   "place_rate": 0.1777,
-   "runs": 242,
-   "win_rate": 0.062
+   "place_rate": 0.1811,
+   "runs": 243,
+   "win_rate": 0.0617
   },
   "障:long": {
    "place_rate": 0.3158,
@@ -8602,9 +8607,9 @@
    "win_rate": 0.1
   },
   "ダ:mile": {
-   "place_rate": 0.2569,
-   "runs": 685,
-   "win_rate": 0.092
+   "place_rate": 0.258,
+   "runs": 686,
+   "win_rate": 0.0918
   },
   "ダ:sprint": {
    "place_rate": 0.2602,
@@ -8729,7 +8734,7 @@
   },
   "芝:long": {
    "place_rate": 0.0,
-   "runs": 3,
+   "runs": 4,
    "win_rate": 0.0
   },
   "芝:middle": {
@@ -8869,14 +8874,14 @@
    "win_rate": 0.0896
   },
   "芝:middle": {
-   "place_rate": 0.2751,
-   "runs": 229,
-   "win_rate": 0.0699
+   "place_rate": 0.2739,
+   "runs": 230,
+   "win_rate": 0.0696
   },
   "芝:mile": {
-   "place_rate": 0.2811,
-   "runs": 217,
-   "win_rate": 0.0968
+   "place_rate": 0.2798,
+   "runs": 218,
+   "win_rate": 0.0963
   },
   "芝:sprint": {
    "place_rate": 0.2578,
@@ -8896,14 +8901,14 @@
    "win_rate": 0.0
   },
   "ダ:mile": {
-   "place_rate": 0.2308,
-   "runs": 52,
-   "win_rate": 0.0962
+   "place_rate": 0.2264,
+   "runs": 53,
+   "win_rate": 0.0943
   },
   "ダ:sprint": {
-   "place_rate": 0.1852,
-   "runs": 135,
-   "win_rate": 0.0667
+   "place_rate": 0.1825,
+   "runs": 137,
+   "win_rate": 0.0657
   },
   "芝:long": {
    "place_rate": 0.0,
@@ -8916,9 +8921,9 @@
    "win_rate": 0.0
   },
   "芝:mile": {
-   "place_rate": 0.1667,
-   "runs": 30,
-   "win_rate": 0.0333
+   "place_rate": 0.1613,
+   "runs": 31,
+   "win_rate": 0.0323
   },
   "芝:sprint": {
    "place_rate": 0.1667,
@@ -8985,9 +8990,9 @@
    "win_rate": 0.0
   },
   "ダ:mile": {
-   "place_rate": 0.1538,
-   "runs": 78,
-   "win_rate": 0.0128
+   "place_rate": 0.1519,
+   "runs": 79,
+   "win_rate": 0.0127
   },
   "ダ:sprint": {
    "place_rate": 0.2651,
@@ -9059,9 +9064,9 @@
    "win_rate": 0.0238
   },
   "ダ:mile": {
-   "place_rate": 0.1506,
-   "runs": 259,
-   "win_rate": 0.0425
+   "place_rate": 0.15,
+   "runs": 260,
+   "win_rate": 0.0423
   },
   "ダ:sprint": {
    "place_rate": 0.1984,
@@ -9158,9 +9163,9 @@
    "win_rate": 0.0556
   },
   "ダ:sprint": {
-   "place_rate": 0.1803,
-   "runs": 183,
-   "win_rate": 0.0546
+   "place_rate": 0.1793,
+   "runs": 184,
+   "win_rate": 0.0543
   },
   "芝:long": {
    "place_rate": 0.1908,
@@ -9276,14 +9281,14 @@
    "win_rate": 0.0758
   },
   "ダ:mile": {
-   "place_rate": 0.3004,
-   "runs": 912,
-   "win_rate": 0.0932
+   "place_rate": 0.2998,
+   "runs": 914,
+   "win_rate": 0.093
   },
   "ダ:sprint": {
-   "place_rate": 0.2314,
-   "runs": 1249,
-   "win_rate": 0.0905
+   "place_rate": 0.2312,
+   "runs": 1250,
+   "win_rate": 0.0904
   },
   "芝:long": {
    "place_rate": 0.0,
@@ -9338,9 +9343,9 @@
    "win_rate": 0.1
   },
   "芝:sprint": {
-   "place_rate": 0.2857,
-   "runs": 35,
-   "win_rate": 0.0857
+   "place_rate": 0.2778,
+   "runs": 36,
+   "win_rate": 0.0833
   },
   "障:long": {
    "place_rate": 0.0,
@@ -9444,9 +9449,9 @@
    "win_rate": 0.1522
   },
   "ダ:sprint": {
-   "place_rate": 0.25,
-   "runs": 40,
-   "win_rate": 0.05
+   "place_rate": 0.2683,
+   "runs": 41,
+   "win_rate": 0.0488
   },
   "芝:long": {
    "place_rate": 0.25,
@@ -9454,14 +9459,14 @@
    "win_rate": 0.0
   },
   "芝:middle": {
-   "place_rate": 0.22,
-   "runs": 100,
-   "win_rate": 0.12
+   "place_rate": 0.2178,
+   "runs": 101,
+   "win_rate": 0.1188
   },
   "芝:mile": {
-   "place_rate": 0.1844,
-   "runs": 141,
-   "win_rate": 0.0638
+   "place_rate": 0.1831,
+   "runs": 142,
+   "win_rate": 0.0634
   },
   "芝:sprint": {
    "place_rate": 0.1842,
@@ -9523,13 +9528,13 @@
    "win_rate": 0.0868
   },
   "ダ:mile": {
-   "place_rate": 0.2422,
-   "runs": 1181,
-   "win_rate": 0.0745
+   "place_rate": 0.2426,
+   "runs": 1183,
+   "win_rate": 0.0752
   },
   "ダ:sprint": {
-   "place_rate": 0.1404,
-   "runs": 591,
+   "place_rate": 0.1402,
+   "runs": 592,
    "win_rate": 0.0372
   },
   "芝:long": {
@@ -9565,9 +9570,9 @@
    "win_rate": 0.2381
   },
   "ダ:sprint": {
-   "place_rate": 0.2667,
-   "runs": 15,
-   "win_rate": 0.1333
+   "place_rate": 0.3125,
+   "runs": 16,
+   "win_rate": 0.125
   },
   "芝:middle": {
    "place_rate": 0.0,
@@ -9656,9 +9661,9 @@
    "win_rate": 0.0
   },
   "ダ:mile": {
-   "place_rate": 0.2069,
-   "runs": 29,
-   "win_rate": 0.1034
+   "place_rate": 0.2,
+   "runs": 30,
+   "win_rate": 0.1
   },
   "ダ:sprint": {
    "place_rate": 0.0,
@@ -9698,14 +9703,14 @@
    "win_rate": 0.0612
   },
   "ダ:mile": {
-   "place_rate": 0.2143,
-   "runs": 910,
-   "win_rate": 0.0725
+   "place_rate": 0.2141,
+   "runs": 911,
+   "win_rate": 0.0724
   },
   "ダ:sprint": {
-   "place_rate": 0.1751,
-   "runs": 497,
-   "win_rate": 0.0704
+   "place_rate": 0.1747,
+   "runs": 498,
+   "win_rate": 0.0703
   },
   "芝:long": {
    "place_rate": 0.1034,
@@ -9829,9 +9834,9 @@
    "win_rate": 0.0813
   },
   "ダ:mile": {
-   "place_rate": 0.2012,
-   "runs": 969,
-   "win_rate": 0.0743
+   "place_rate": 0.201,
+   "runs": 970,
+   "win_rate": 0.0742
   },
   "ダ:sprint": {
    "place_rate": 0.175,
@@ -9839,9 +9844,9 @@
    "win_rate": 0.0807
   },
   "芝:long": {
-   "place_rate": 0.0714,
-   "runs": 14,
-   "win_rate": 0.0714
+   "place_rate": 0.0667,
+   "runs": 15,
+   "win_rate": 0.0667
   },
   "芝:middle": {
    "place_rate": 0.0698,
@@ -9935,14 +9940,14 @@
    "win_rate": 0.5
   },
   "ダ:mile": {
-   "place_rate": 0.0566,
-   "runs": 53,
+   "place_rate": 0.0556,
+   "runs": 54,
    "win_rate": 0.0
   },
   "ダ:sprint": {
-   "place_rate": 0.1667,
-   "runs": 192,
-   "win_rate": 0.0677
+   "place_rate": 0.1649,
+   "runs": 194,
+   "win_rate": 0.067
   },
   "芝:middle": {
    "place_rate": 0.0909,
@@ -10051,9 +10056,9 @@
    "win_rate": 0.0781
   },
   "ダ:sprint": {
-   "place_rate": 0.3148,
-   "runs": 216,
-   "win_rate": 0.1019
+   "place_rate": 0.318,
+   "runs": 217,
+   "win_rate": 0.1014
   },
   "芝:middle": {
    "place_rate": 0.0,
@@ -10078,9 +10083,9 @@
    "win_rate": 0.0
   },
   "ダ:mile": {
-   "place_rate": 0.2795,
-   "runs": 347,
-   "win_rate": 0.0692
+   "place_rate": 0.2779,
+   "runs": 349,
+   "win_rate": 0.0688
   },
   "ダ:sprint": {
    "place_rate": 0.2267,
@@ -10130,9 +10135,9 @@
    "win_rate": 0.0485
   },
   "ダ:sprint": {
-   "place_rate": 0.1707,
-   "runs": 41,
-   "win_rate": 0.0244
+   "place_rate": 0.1667,
+   "runs": 42,
+   "win_rate": 0.0238
   },
   "芝:long": {
    "place_rate": 0.4,
@@ -10140,9 +10145,9 @@
    "win_rate": 0.0
   },
   "芝:middle": {
-   "place_rate": 0.0312,
-   "runs": 32,
-   "win_rate": 0.0312
+   "place_rate": 0.0303,
+   "runs": 33,
+   "win_rate": 0.0303
   },
   "芝:mile": {
    "place_rate": 0.2466,
@@ -10387,9 +10392,9 @@
    "win_rate": 0.1042
   },
   "芝:mile": {
-   "place_rate": 0.1949,
-   "runs": 195,
-   "win_rate": 0.0718
+   "place_rate": 0.1929,
+   "runs": 197,
+   "win_rate": 0.0711
   },
   "芝:sprint": {
    "place_rate": 0.2568,
@@ -10498,9 +10503,9 @@
    "win_rate": 0.069
   },
   "ダ:mile": {
-   "place_rate": 0.2227,
-   "runs": 458,
-   "win_rate": 0.0699
+   "place_rate": 0.2213,
+   "runs": 461,
+   "win_rate": 0.0694
   },
   "ダ:sprint": {
    "place_rate": 0.2226,
@@ -10513,19 +10518,19 @@
    "win_rate": 0.0442
   },
   "芝:middle": {
-   "place_rate": 0.2234,
-   "runs": 488,
-   "win_rate": 0.0943
+   "place_rate": 0.2229,
+   "runs": 489,
+   "win_rate": 0.0941
   },
   "芝:mile": {
-   "place_rate": 0.2897,
-   "runs": 1277,
-   "win_rate": 0.0948
+   "place_rate": 0.2903,
+   "runs": 1278,
+   "win_rate": 0.0955
   },
   "芝:sprint": {
    "place_rate": 0.2422,
-   "runs": 958,
-   "win_rate": 0.0929
+   "runs": 962,
+   "win_rate": 0.0925
   },
   "障:long": {
    "place_rate": 0.2157,
@@ -10735,9 +10740,9 @@
    "win_rate": 0.0769
   },
   "芝:mile": {
-   "place_rate": 0.1545,
-   "runs": 220,
-   "win_rate": 0.0318
+   "place_rate": 0.1538,
+   "runs": 221,
+   "win_rate": 0.0317
   },
   "芝:sprint": {
    "place_rate": 0.2356,
@@ -10809,14 +10814,14 @@
    "win_rate": 0.125
   },
   "ダ:mile": {
-   "place_rate": 0.2424,
-   "runs": 726,
-   "win_rate": 0.095
+   "place_rate": 0.2435,
+   "runs": 727,
+   "win_rate": 0.0949
   },
   "ダ:sprint": {
-   "place_rate": 0.2613,
-   "runs": 509,
-   "win_rate": 0.0786
+   "place_rate": 0.2627,
+   "runs": 510,
+   "win_rate": 0.0784
   },
   "芝:long": {
    "place_rate": 0.2524,
@@ -10829,9 +10834,9 @@
    "win_rate": 0.0932
   },
   "芝:mile": {
-   "place_rate": 0.2923,
-   "runs": 633,
-   "win_rate": 0.1248
+   "place_rate": 0.2934,
+   "runs": 634,
+   "win_rate": 0.1262
   },
   "芝:sprint": {
    "place_rate": 0.2459,
@@ -10856,9 +10861,9 @@
    "win_rate": 0.0842
   },
   "ダ:mile": {
-   "place_rate": 0.2265,
-   "runs": 680,
-   "win_rate": 0.0735
+   "place_rate": 0.2261,
+   "runs": 681,
+   "win_rate": 0.0734
   },
   "ダ:sprint": {
    "place_rate": 0.1872,
@@ -10876,9 +10881,9 @@
    "win_rate": 0.0632
   },
   "芝:mile": {
-   "place_rate": 0.2504,
-   "runs": 643,
-   "win_rate": 0.0793
+   "place_rate": 0.2496,
+   "runs": 645,
+   "win_rate": 0.0791
   },
   "芝:sprint": {
    "place_rate": 0.222,
@@ -10904,7 +10909,7 @@
   },
   "ダ:sprint": {
    "place_rate": 0.0,
-   "runs": 4,
+   "runs": 5,
    "win_rate": 0.0
   },
   "芝:long": {
@@ -10997,9 +11002,9 @@
    "win_rate": 0.0
   },
   "芝:middle": {
-   "place_rate": 0.08,
-   "runs": 25,
-   "win_rate": 0.08
+   "place_rate": 0.0769,
+   "runs": 26,
+   "win_rate": 0.0769
   },
   "芝:mile": {
    "place_rate": 0.2025,
@@ -11029,14 +11034,14 @@
    "win_rate": 0.0921
   },
   "ダ:mile": {
-   "place_rate": 0.3499,
-   "runs": 846,
-   "win_rate": 0.13
+   "place_rate": 0.3482,
+   "runs": 850,
+   "win_rate": 0.1294
   },
   "ダ:sprint": {
-   "place_rate": 0.2045,
-   "runs": 445,
-   "win_rate": 0.0742
+   "place_rate": 0.204,
+   "runs": 446,
+   "win_rate": 0.074
   },
   "芝:long": {
    "place_rate": 0.1,
@@ -11239,9 +11244,9 @@
    "win_rate": 0.0833
   },
   "ダ:mile": {
-   "place_rate": 0.2383,
-   "runs": 214,
-   "win_rate": 0.0748
+   "place_rate": 0.2372,
+   "runs": 215,
+   "win_rate": 0.0744
   },
   "ダ:sprint": {
    "place_rate": 0.2,
@@ -11249,9 +11254,9 @@
    "win_rate": 0.0647
   },
   "芝:long": {
-   "place_rate": 0.2667,
-   "runs": 15,
-   "win_rate": 0.1333
+   "place_rate": 0.25,
+   "runs": 16,
+   "win_rate": 0.125
   },
   "芝:middle": {
    "place_rate": 0.0541,
@@ -11301,14 +11306,14 @@
    "win_rate": 0.0
   },
   "芝:mile": {
-   "place_rate": 0.1389,
-   "runs": 36,
-   "win_rate": 0.0556
+   "place_rate": 0.1351,
+   "runs": 37,
+   "win_rate": 0.0541
   },
   "芝:sprint": {
-   "place_rate": 0.3704,
-   "runs": 27,
-   "win_rate": 0.1111
+   "place_rate": 0.3571,
+   "runs": 28,
+   "win_rate": 0.1071
   }
  },
  "レーヴミストラル": {
@@ -11407,9 +11412,9 @@
    "win_rate": 0.0354
   },
   "ダ:sprint": {
-   "place_rate": 0.1377,
-   "runs": 138,
-   "win_rate": 0.0435
+   "place_rate": 0.1367,
+   "runs": 139,
+   "win_rate": 0.0432
   },
   "芝:long": {
    "place_rate": 0.1,
@@ -11612,9 +11617,9 @@
    "win_rate": 0.0864
   },
   "ダ:mile": {
-   "place_rate": 0.199,
-   "runs": 834,
-   "win_rate": 0.0743
+   "place_rate": 0.1998,
+   "runs": 836,
+   "win_rate": 0.0742
   },
   "ダ:sprint": {
    "place_rate": 0.259,
@@ -11632,14 +11637,14 @@
    "win_rate": 0.1176
   },
   "芝:mile": {
-   "place_rate": 0.3247,
-   "runs": 1358,
-   "win_rate": 0.1215
+   "place_rate": 0.3245,
+   "runs": 1359,
+   "win_rate": 0.1214
   },
   "芝:sprint": {
-   "place_rate": 0.2634,
-   "runs": 1325,
-   "win_rate": 0.0921
+   "place_rate": 0.2632,
+   "runs": 1326,
+   "win_rate": 0.092
   },
   "障:long": {
    "place_rate": 0.3265,
@@ -11775,9 +11780,9 @@
    "win_rate": 0.0
   },
   "ダ:sprint": {
-   "place_rate": 0.3333,
-   "runs": 3,
-   "win_rate": 0.3333
+   "place_rate": 0.25,
+   "runs": 4,
+   "win_rate": 0.25
   },
   "芝:long": {
    "place_rate": 0.5,
@@ -11790,9 +11795,9 @@
    "win_rate": 0.087
   },
   "芝:mile": {
-   "place_rate": 0.1613,
-   "runs": 31,
-   "win_rate": 0.0645
+   "place_rate": 0.1562,
+   "runs": 32,
+   "win_rate": 0.0625
   },
   "芝:sprint": {
    "place_rate": 0.0,
