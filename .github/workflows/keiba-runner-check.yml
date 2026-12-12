@@ -40,6 +40,25 @@ jobs:
           if html:
               print("開催リンク:", len(jra.find_kaisai_links(html)))
           PY
+      - name: ログイン画面の仕掛け（スクリプトの出どころだけ）
+        run: |
+          python - <<'PY'
+          import re
+          from bs4 import BeautifulSoup
+          from keiba.sources.http import Fetcher
+          f = Fetcher(use_cache=False)
+          html = f.fetch("https://regist.netkeiba.com/account/?pid=login", force=True)
+          soup = BeautifulSoup(html, "lxml")
+          srcs = sorted({re.sub(r"\?.*", "", s.get("src")) for s in soup.find_all("script") if s.get("src")})
+          print("script src:", srcs)
+          inline = " ".join(s.get_text() for s in soup.find_all("script") if not s.get("src"))
+          for w in ["recaptcha", "grecaptcha", "turnstile", "hcaptcha", "captcha", "challenge", "token", "auth_code", "cf-"]:
+              print(w, w in html.lower())
+          for form in soup.select("form"):
+              print("form", form.get("action"), form.get("id"), form.get("class"), [ (i.get("name"), i.get("type")) for i in form.find_all(["input","button"])])
+          for c in f.session.cookies:
+              print("cookie name:", c.name, c.domain)
+          PY
       - name: netkeiba にログインできるか
         env:
           NETKEIBA_EMAIL: ${{ secrets.NETKEIBA_EMAIL }}
