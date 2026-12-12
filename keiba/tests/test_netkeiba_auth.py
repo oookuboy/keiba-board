@@ -311,3 +311,17 @@ def test_rejected_login_is_not_taken_for_success(monkeypatch) -> None:
 
     with pytest.raises(LoginError):
         login(Rejecting("<html>ログアウト マイページ</html>"))
+
+
+def test_hidden_fields_come_from_the_login_form():
+    """2026-12-12: 画面を経ずに送ると 403。隠し項目（mem_tp など）を画面から取って添える。"""
+    from keiba.sources.netkeiba_auth import _hidden_fields
+
+    html = """
+    <form action="//www.netkeiba.com/"><input type="hidden" name="pid" value="search">
+      <input name="word"></form>
+    <form action="https://regist.netkeiba.com/" method="post">
+      <input type="hidden" name="pid" value="login"><input type="hidden" name="action" value="auth">
+      <input type="hidden" name="rtn_url" value=""><input type="hidden" name="mem_tp" value="1">
+      <input type="text" name="login_id"><input type="password" name="pswd"></form>"""
+    assert _hidden_fields(html) == {"pid": "login", "action": "auth", "rtn_url": "", "mem_tp": "1"}

@@ -131,22 +131,30 @@ def login(fetcher: Fetcher, *, required: bool = False) -> bool:
     email, password = creds
     log.info("netkeiba にログインする（%s）", _mask(email))
 
+    # 2026-12-12 から、ログイン画面を経ずに投稿すると 403 で弾かれる（自宅の
+    # 回線からでも同じ）。フォームに隠し項目 mem_tp が増えていた。ブラウザと
+    # 同じく、まずログイン画面を開き、隠し項目をそのまま添え、Referer を付けて送る。
+    data = {"pid": "login", "action": "auth", "rtn_url": LOGIN_RETURN_URL}
+    try:
+        data.update(_hidden_fields(fetcher.fetch(LOGIN_PAGE_URL, force=True)))
+    except FetchError as exc:
+        log.warning("ログイン画面を開けない（隠し項目なしで送る）: %s", exc)
+    data.update({"login_id": email, "pswd": password})
+
+    headers = {"Referer": LOGIN_PAGE_URL, "Origin": "https://regist.netkeiba.com"}
+    saved = {k: fetcher.session.headers.get(k) for k in headers}
+    fetcher.session.headers.update(headers)
     try:
         # ログインは毎回ネットワークに出す。キャッシュに載せない
-        response = fetcher.fetch(
-            LOGIN_URL,
-            method="POST",
-            data={
-                "pid": "login",
-                "action": "auth",
-                "rtn_url": LOGIN_RETURN_URL,
-                "login_id": email,
-                "pswd": password,
-            },
-            force=True,
-        )
+        response = fetcher.fetch(LOGIN_URL, method="POST", data=data, force=True)
     except FetchError as exc:
         raise LoginError(f"ログイン要求に失敗した: {exc}") from exc
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                fetcher.session.headers.pop(k, None)
+            else:
+                fetcher.session.headers[k] = v
 
     # POST が 200 でも失敗していることがある。必ず別ページで確かめる
     fetcher.cache_namespace = "auth"
@@ -210,6 +218,22 @@ def check_paid_access(fetcher: Fetcher, horse_id: str, race_id: str) -> dict:
             "tables": _table_structure(html),
         }
     return out
+
+
+def _hidden_fields(html: str) -> dict[str, str]:
+    """ログイン画面の、login_id を持つフォームの隠し項目（名前 → 値）。"""
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(html, "lxml")
+    for form in soup.select("form"):
+        if form.select_one("input[name=login_id]") is None:
+            continue
+        return {
+            tag["name"]: tag.get("value") or ""
+            for tag in form.select("input[type=hidden]")
+            if tag.get("name")
+        }
+    return {}
 
 
 def inspect_login_form(fetcher: Fetcher) -> dict:
