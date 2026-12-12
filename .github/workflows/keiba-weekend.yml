@@ -67,7 +67,11 @@ concurrency:
 
 jobs:
   run:
-    runs-on: ubuntu-latest
+    # 2026-12-11 から JRA公式も netkeiba のログインも Actions（Azure）からの
+    # アクセスを 403 で拒む。ユーザーの自宅PC（WSL の Ubuntu）に置いた
+    # セルフホストランナーで走らせる。リポジトリ変数 KEIBA_RUNNER に
+    # "self-hosted" を入れると切り替わる。PC が止まったら変数を消せば戻る。
+    runs-on: ${{ vars.KEIBA_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
