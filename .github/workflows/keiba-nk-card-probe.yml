@@ -1,0 +1,57 @@
+name: keiba-nk-card-probe
+
+# JRA公式が Actions からのアクセスを 403 で拒むようになった（2026-12-11〜）。
+# 代わりの出馬表の取り先として、netkeiba の無料の出馬表ページ（未ログイン）を
+# 持ち帰ってパーサを書く。無料・公開のページだけ。保存は1日。
+
+on:
+  workflow_dispatch:
+    inputs:
+      dates:
+        description: "YYYYMMDD（空白区切り）"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - name: 無料の出馬表を持ち帰る
+        run: |
+          python - ${{ inputs.dates }} <<'PY'
+          import sys, pathlib, re
+          from keiba.sources.http import Fetcher
+          from keiba.sources import netkeiba
+          out = pathlib.Path("probe"); out.mkdir()
+          f = Fetcher(cache_dir=pathlib.Path(".cache"), use_cache=False)
+          for d in sys.argv[1:]:
+              for name, url in [
+                  (f"list_{d}", f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={d}"),
+                  (f"dblist_{d}", f"https://db.netkeiba.com/race/list/{d}/"),
+              ]:
+                  try:
+                      html = f.fetch(url, force=True)
+                  except Exception as e:
+                      print(name, "ERR", e); continue
+                  (out / f"{name}.html").write_text(html, encoding="utf-8")
+                  ids = netkeiba.parse_race_list(html, jra_only=True)
+                  print(name, len(html), "bytes", len(ids), "races")
+                  if ids and name.startswith("list_"):
+                      for rid in ids:
+                          h = f.fetch(f"https://race.netkeiba.com/race/shutuba.html?race_id={rid}", force=True)
+                          (out / f"shutuba_{rid}.html").write_text(h, encoding="utf-8")
+                      print(" shutuba", len(ids))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nk-card-probe
+          path: probe
+          retention-days: 1
