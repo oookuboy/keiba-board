@@ -44,6 +44,7 @@ LOGIN_PAGE_URL = "https://regist.netkeiba.com/account/?pid=login"
 #   action="https://regist.netkeiba.com/" method=post
 #   inputs: pid / action / rtn_url / login_id / pswd
 LOGIN_URL = "https://regist.netkeiba.com/"
+LOGIN_SUSPENDED = True
 # ログイン後の戻り先。フォームが hidden で持っているので同じ値を送る
 LOGIN_RETURN_URL = "https://www.netkeiba.com/"
 # ログイン済みかどうかを確かめるページ。
@@ -112,6 +113,16 @@ def login(fetcher: Fetcher, *, required: bool = False) -> bool:
 
     パスワードはログに出さない。例外メッセージにも入れない。
     """
+    # 2026-12-12 から netkeiba がプログラムからのログインを 403 で止めている
+    # （自宅回線からも同じ。のちにログイン画面そのものも 403）。失敗を繰り返すと
+    # 会員アカウントが止められるおそれがあるので、遮断が解けたと確かめるまで
+    # ログインを試みない。再開するときはこの定数を False に戻す。
+    if LOGIN_SUSPENDED:
+        msg = "netkeiba のログインは止めている（サイト側がプログラムからのログインを拒否中）"
+        if required:
+            raise LoginError(msg)
+        log.warning(msg)
+        return False
     creds = credentials()
     if creds is None:
         # 「Secretsに入れたのに届いていない」と「値が間違っている」は別問題。

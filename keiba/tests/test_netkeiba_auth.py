@@ -37,6 +37,27 @@ class FakeFetcher(Fetcher):
         return self.verify_html
 
 
+import pytest as _pytest
+
+
+@_pytest.fixture(autouse=True)
+def _login_enabled(monkeypatch, request):
+    """ログインの手順そのものを試すテストでは、停止中のスイッチを外す。"""
+    if request.node.name != "test_login_is_suspended_while_netkeiba_blocks_programs":
+        monkeypatch.setattr("keiba.sources.netkeiba_auth.LOGIN_SUSPENDED", False)
+
+
+def test_login_is_suspended_while_netkeiba_blocks_programs():
+    """2026-12-12: netkeiba がプログラムからのログインを 403 で拒否。試さない。"""
+    from keiba.sources import netkeiba_auth
+    from keiba.sources.http import Fetcher
+
+    assert netkeiba_auth.LOGIN_SUSPENDED
+    assert netkeiba_auth.login(Fetcher(use_cache=False)) is False
+    with _pytest.raises(netkeiba_auth.LoginError):
+        netkeiba_auth.login(Fetcher(use_cache=False), required=True)
+
+
 def test_no_credentials_runs_anonymously(monkeypatch) -> None:
     """認証情報が無ければ、落とさず無料範囲で動く。"""
     monkeypatch.delenv("NETKEIBA_EMAIL", raising=False)
