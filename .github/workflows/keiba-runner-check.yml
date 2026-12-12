@@ -1,0 +1,47 @@
+name: keiba-runner-check
+
+# 自宅PCのセルフホストランナーから JRA公式と netkeiba のログインに通るかを
+# 確かめる（2026-12-13）。Actions（Azure）からはどちらも 403 だった。
+# ログには状態コードとタイトルだけを出す。
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "self-hosted / ubuntu-latest"
+        required: false
+        default: "self-hosted"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -e .
+      - name: 実行場所
+        run: |
+          uname -a
+          for c in git zstd gh tar unzip; do printf "%s: " $c; command -v $c || echo "なし"; done
+      - name: JRA公式に通るか
+        run: |
+          python - <<'PY'
+          from keiba.sources.http import Fetcher
+          from keiba.sources import jra
+          f = Fetcher(use_cache=False)
+          html = jra.open_seed(f, "racecard")
+          print("JRA 出馬表の入口:", "取れた" if html else "取れない", len(html or ""), "bytes")
+          if html:
+              print("開催リンク:", len(jra.find_kaisai_links(html)))
+          PY
+      - name: netkeiba にログインできるか
+        env:
+          NETKEIBA_EMAIL: ${{ secrets.NETKEIBA_EMAIL }}
+          NETKEIBA_PASSWORD: ${{ secrets.NETKEIBA_PASSWORD }}
+        run: python -m keiba.cli nk-login-check
