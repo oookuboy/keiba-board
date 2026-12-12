@@ -97,7 +97,8 @@ def parse_shutuba(html: str, race_id: str) -> RaceCard | None:
     direction = re.search(r"\d+m\s*\(?\s*(右|左|直線)", data1)
     post = re.search(r"(\d{1,2}:\d{2})\s*発走", data1)
     weather = re.search(r"天候\s*:\s*(\S+)", data1)
-    going = re.search(r"馬場\s*:\s*(良|稍重|重|不良|稍)", data1)
+    # 当日の発表は「馬場:良」、前日までは「予報 良」と出る（2026-12-12 実測）
+    going = re.search(r"(?:馬場\s*:|予報)\s*(良|稍重|重|不良)", data1)
 
     meeting = re.search(r"(\d+)回\s*\S+\s*(\d+)日目", data2)
     field = re.search(r"(\d+)頭", data2)

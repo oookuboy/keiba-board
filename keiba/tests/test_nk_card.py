@@ -69,3 +69,11 @@ def test_race_ids_and_odds():
     payload = '{"data":{"odds":{"1":{"01":["3.4","","2"],"02":["12.5","","5"]}}}}'
     assert nk_card.parse_odds(payload) == {1: (3.4, 2), 2: (12.5, 5)}
     assert nk_card.parse_odds("not json") == {}
+
+
+def test_going_from_forecast():
+    page = _page(title="常総S", course="芝1800m 右 A / 予報 稍重 / 直線：弱向風", cls="3勝クラス")
+    page = page.replace(" / 天候:晴", "").replace("/ 馬場:良", "")
+    card = nk_card.parse_shutuba(page, "202606050311")
+    assert (card.race.going, card.race.surface, card.race.direction) == ("稍重", "芝", "右")
+    assert card.race.name == "常総ステークス"
