@@ -280,7 +280,7 @@ def condition_changes(
     # 6. 騎手強化
     if (
         entry.jockey_id and previous.jockey
-        and _person_key(entry.jockey) != _person_key(previous.jockey)
+        and not _same_person(entry.jockey, previous.jockey)
     ):
         since = (
             as_of - timedelta(days=jockey_cfg["lookback_days"]) if as_of else None
@@ -293,6 +293,19 @@ def condition_changes(
             notes.append(f"{previous.jockey}→{entry.jockey}へ乗り替わり（勝率{now_win:.0%}）")
 
     return score, [n for n in notes if n]
+
+
+def _same_person(a: str | None, b: str | None) -> bool:
+    """騎手名が同じ人か。netkeiba は「石川裕紀」「佐々木大」と略すので前方一致で見る。
+
+    JRA公式が止まり netkeiba の出馬表に切り替えた 2026-12-12、略称と
+    「石川 裕紀人」を別人と見て「石川 裕紀人→石川裕紀へ乗り替わり」と出ていた。
+    """
+    ka, kb = _person_key(a), _person_key(b)
+    if not ka or not kb:
+        return ka == kb
+    short, long_ = sorted((ka, kb), key=len)
+    return long_.startswith(short) and len(short) >= 2
 
 
 def _person_key(name: str | None) -> str:

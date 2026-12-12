@@ -237,13 +237,15 @@ def _full_names(db_path: Path | None) -> tuple[dict[str, str], dict[str, str]]:
         return {}, {}
     try:
         with sqlite3.connect(db_path) as con:
+            # JRA公式の表記は姓と名の間に空白がある（「石川 裕紀人」）。netkeiba の
+            # 略称（「石川裕紀」）が DB に入った後でも、空白入りのほうを選ぶ。
             jockeys = dict(con.execute(
                 "SELECT jockey_id, jockey FROM entries WHERE jockey_id IS NOT NULL"
-                " AND jockey IS NOT NULL ORDER BY race_id"
+                " AND jockey IS NOT NULL ORDER BY (instr(jockey, ' ') > 0), race_id"
             ).fetchall())
             trainers = dict(con.execute(
                 "SELECT trainer_id, trainer FROM entries WHERE trainer_id IS NOT NULL"
-                " AND trainer IS NOT NULL ORDER BY race_id"
+                " AND trainer IS NOT NULL ORDER BY (instr(trainer, ' ') > 0), race_id"
             ).fetchall())
     except sqlite3.Error as exc:
         log.warning("騎手名の対応を DB から引けない: %s", exc)

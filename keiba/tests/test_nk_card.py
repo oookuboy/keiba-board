@@ -77,3 +77,13 @@ def test_going_from_forecast():
     card = nk_card.parse_shutuba(page, "202606050311")
     assert (card.race.going, card.race.surface, card.race.direction) == ("稍重", "芝", "右")
     assert card.race.name == "常総ステークス"
+
+
+def test_short_jockey_name_is_same_person():
+    from keiba.features import _same_person
+
+    assert _same_person("石川 裕紀人", "石川裕紀")
+    assert _same_person("佐々木大", "佐々木 大輔")
+    assert _same_person("C.ルメール", "ルメール")
+    assert not _same_person("横山 武史", "横山 和生")
+    assert not _same_person("岩田 望来", "横山武史")
