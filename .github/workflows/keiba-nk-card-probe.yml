@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       dates:
-        description: "YYYYMMDD（空白区切り）"
+        description: "race_id（空白区切り）"
         required: true
 
 permissions:
@@ -24,34 +24,31 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -e .
-      - name: 無料の出馬表を持ち帰る
+      - name: 無料の出馬表の構造を見る
         run: |
           python - ${{ inputs.dates }} <<'PY'
           import sys, pathlib, re
+          from bs4 import BeautifulSoup
           from keiba.sources.http import Fetcher
-          from keiba.sources import netkeiba
-          out = pathlib.Path("probe"); out.mkdir()
           f = Fetcher(cache_dir=pathlib.Path(".cache"), use_cache=False)
-          for d in sys.argv[1:]:
-              for name, url in [
-                  (f"list_{d}", f"https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={d}"),
-                  (f"dblist_{d}", f"https://db.netkeiba.com/race/list/{d}/"),
-              ]:
-                  try:
-                      html = f.fetch(url, force=True)
-                  except Exception as e:
-                      print(name, "ERR", e); continue
-                  (out / f"{name}.html").write_text(html, encoding="utf-8")
-                  ids = netkeiba.parse_race_list(html, jra_only=True)
-                  print(name, len(html), "bytes", len(ids), "races")
-                  if ids and name.startswith("list_"):
-                      for rid in ids:
-                          h = f.fetch(f"https://race.netkeiba.com/race/shutuba.html?race_id={rid}", force=True)
-                          (out / f"shutuba_{rid}.html").write_text(h, encoding="utf-8")
-                      print(" shutuba", len(ids))
+          ids = sys.argv[1:]
+          for n, rid in enumerate(ids):
+              h = f.fetch(f"https://race.netkeiba.com/race/shutuba.html?race_id={rid}", force=True)
+              soup = BeautifulSoup(h, "lxml")
+              rows = soup.select("tr.HorseList")
+              title = soup.title.get_text(strip=True) if soup.title else ""
+              print(f"== {rid} {len(h)}B rows={len(rows)} {title[:50]}")
+              if n == 0:
+                  box = soup.select_one(".RaceList_NameBox") or soup.select_one(".RaceMainColumn")
+                  print("HEADER:", re.sub(r"\s+", " ", box.get_text(" ", strip=True))[:600] if box else None)
+                  for sel in [".RaceName", ".RaceData01", ".RaceData02", ".RaceNum", ".Icon_GradeType"]:
+                      for t in soup.select(sel)[:2]:
+                          print("SEL", sel, t.get("class"), re.sub(r"\s+", " ", t.get_text(" ", strip=True))[:200])
+                  th = soup.select("table.Shutuba_Table th, table.ShutubaTable th")
+                  print("TH:", [re.sub(r"\s+","",x.get_text()) for x in th][:20])
+                  for tr in rows[:3]:
+                      print("ROW", tr.get("class"))
+                      for td in tr.find_all("td"):
+                          links = [a.get("href","")[:70] for a in td.find_all("a")]
+                          print("  TD", td.get("class"), "|", re.sub(r"\s+", " ", td.get_text(" ", strip=True))[:60], "|", links[:2])
           PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: nk-card-probe
-          path: probe
-          retention-days: 1
