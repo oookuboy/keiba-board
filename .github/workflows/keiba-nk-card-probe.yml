@@ -33,7 +33,23 @@ jobs:
           f = Fetcher(cache_dir=pathlib.Path(".cache"), use_cache=False)
           ids = sys.argv[1:]
           for n, rid in enumerate(ids):
-              h = f.fetch(f"https://race.netkeiba.com/race/shutuba.html?race_id={rid}", force=True)
+              kind = "result" if rid.startswith("r") else "shutuba"
+              rid = rid.lstrip("r")
+              h = f.fetch(f"https://race.netkeiba.com/race/{kind}.html?race_id={rid}", force=True)
+              if kind == "result":
+                  soup = BeautifulSoup(h, "lxml")
+                  print(f"== result {rid} {len(h)}B", soup.title.get_text(strip=True)[:60] if soup.title else "")
+                  print("DATA01:", re.sub(r"\s+", " ", soup.select_one(".RaceData01").get_text(" ", strip=True))[:200] if soup.select_one(".RaceData01") else None)
+                  for tbl in soup.find_all("table")[:8]:
+                      print("TABLE", tbl.get("class"), tbl.get("id"), "rows", len(tbl.find_all("tr")))
+                  for tr in (soup.select("table.RaceTable01 tr") or soup.select("tr.HorseList"))[:3]:
+                      print("ROW", tr.get("class"))
+                      for td in tr.find_all(["td", "th"]):
+                          print("  TD", td.get("class"), "|", re.sub(r"\s+", " ", td.get_text(" ", strip=True))[:50])
+                  for tbl in soup.select("table.Payout_Detail_Table"):
+                      for tr in tbl.find_all("tr")[:8]:
+                          print("PAY", tr.get("class"), [re.sub(r"\s+", " ", c.get_text(" ", strip=True))[:40] for c in tr.find_all(["th","td"])], [str(c)[:200] for c in tr.find_all("td")[:1]])
+                  continue
               soup = BeautifulSoup(h, "lxml")
               rows = soup.select("tr.HorseList")
               title = soup.title.get_text(strip=True) if soup.title else ""
