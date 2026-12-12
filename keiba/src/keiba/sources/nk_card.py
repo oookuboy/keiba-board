@@ -8,7 +8,9 @@
 
 netkeiba の出馬表ページは枠・馬番・馬名・性齢・斤量・騎手・厩舎・馬体重が
 サーバー側で入っている（オッズと人気は JavaScript で後から入るので、別の
-API から取る）。未ログインの無料ページだけを使う。
+API から取る）。有料会員でログインしてから取る（2026-12-12 ユーザー指示）。
+ログインできないときは未ログインのまま取る（出馬表は無料でも見られる）。
+ログイン後のページはコミットしない。取り出すのは出馬表の公開項目だけ。
 
 JRA公式が取れるときはそちらを使い、取れないときだけこちらを使う。
 """
@@ -252,6 +254,13 @@ def collect_racecards(
     fetcher: Fetcher, today: date, days: int = 7, db_path: Path | None = None
 ) -> list[RaceCard]:
     """今日から days 日先までの中央の出馬表を netkeiba から取る。"""
+    from keiba.sources import netkeiba_auth
+
+    try:
+        if netkeiba_auth.login(fetcher):
+            log.info("netkeiba に会員でログインして出馬表を取る")
+    except netkeiba_auth.LoginError as exc:
+        log.warning("netkeiba にログインできない（未ログインで続ける）: %s", exc)
     jockeys, trainers = _full_names(db_path)
     cards: list[RaceCard] = []
     for offset in range(days + 1):

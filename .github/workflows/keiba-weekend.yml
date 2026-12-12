@@ -201,6 +201,9 @@ jobs:
       # 明示的に落とす。静かに空のボードを出すほうが害が大きい。
       - name: Preview（木曜の下見）
         if: steps.plan.outputs.job == 'preview'
+        env:
+          NETKEIBA_EMAIL: ${{ secrets.NETKEIBA_EMAIL }}
+          NETKEIBA_PASSWORD: ${{ secrets.NETKEIBA_PASSWORD }}
         run: |
           set -o pipefail
           # 発走前は JRA公式が唯一の経路。db.netkeiba には race_id が無い
@@ -246,6 +249,10 @@ jobs:
       # 金曜。枠順が確定するので、ここで初めて馬番の入った出馬表が取れる
       - name: Collect
         if: steps.plan.outputs.job == 'collect'
+        # JRA公式が取れないときは netkeiba の出馬表を会員ログインで取る
+        env:
+          NETKEIBA_EMAIL: ${{ secrets.NETKEIBA_EMAIL }}
+          NETKEIBA_PASSWORD: ${{ secrets.NETKEIBA_PASSWORD }}
         run: |
           python -m keiba.cli collect --upcoming
           python -m keiba.cli build
