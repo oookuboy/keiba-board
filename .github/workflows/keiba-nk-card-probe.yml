@@ -33,6 +33,15 @@ jobs:
           f = Fetcher(cache_dir=pathlib.Path(".cache"), use_cache=False)
           ids = sys.argv[1:]
           for n, rid in enumerate(ids):
+              if rid.startswith("o"):
+                  rid = rid[1:]
+                  for q in ["type=1&action=update", "type=1&action=init", "type=b1&action=init", "type=1"]:
+                      try:
+                          t = f.fetch(f"https://race.netkeiba.com/api/api_get_jra_odds.html?race_id={rid}&{q}", force=True)
+                      except Exception as e:
+                          print("ODDS", rid, q, "ERR", e); continue
+                      print("ODDS", rid, q, len(t), t[:300].replace("\n", " "))
+                  continue
               kind = "result" if rid.startswith("r") else "shutuba"
               rid = rid.lstrip("r")
               h = f.fetch(f"https://race.netkeiba.com/race/{kind}.html?race_id={rid}", force=True)
