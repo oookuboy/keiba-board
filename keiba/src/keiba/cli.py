@@ -184,7 +184,7 @@ def cmd_collect(args: argparse.Namespace) -> int:
     fetcher = Fetcher(cache_dir=args.cache)
 
     if args.upcoming:
-        counts = collect.collect_upcoming(fetcher, args.raw_dir)
+        counts = collect.collect_upcoming(fetcher, args.raw_dir, db_path=getattr(args, "db", None))
         if not counts:
             log.warning(
                 "JRA公式に開催が公開されていない（出馬表は木曜公開）cache=%s",

@@ -21,16 +21,18 @@ from __future__ import annotations
 
 import logging
 from dataclasses import replace
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from collections import defaultdict
 
 from keiba import features
 from keiba.models import RaceCard, TrainerComment
-from keiba.sources import jra, netkeiba
+from keiba.sources import jra, netkeiba, nk_card
 from keiba.sources.http import Fetcher, FetchError
 from keiba.store import read_jsonl, write_jsonl
+
+JST = timezone(timedelta(hours=9))
 
 log = logging.getLogger(__name__)
 
@@ -174,7 +176,9 @@ def _keep_extras(old: RaceCard | None, new: RaceCard) -> RaceCard:
     return new
 
 
-def collect_upcoming(fetcher: Fetcher, out_dir: Path) -> dict[date, int]:
+def collect_upcoming(
+    fetcher: Fetcher, out_dir: Path, db_path: Path | None = None
+) -> dict[date, int]:
     """JRA公式から、公開中の全開催ぶんの出馬表を取って日付ごとに書く。
 
     db.netkeiba は結果データベースなので、発走前のレースは race_id ごと
@@ -186,6 +190,15 @@ def collect_upcoming(fetcher: Fetcher, out_dir: Path) -> dict[date, int]:
     戻り値は日付ごとのレース数。空なら「まだ公開されていない」。
     """
     cards = jra.collect_racecards(fetcher)
+    from_netkeiba = False
+    if not cards:
+        # 2026-12-11 から JRA公式が Actions からのアクセスを 403 で拒む。
+        # 取れなければ netkeiba の無料の出馬表で代える（sources/nk_card.py）。
+        today = datetime.now(JST).date()
+        cards = nk_card.collect_racecards(fetcher, today, db_path=db_path)
+        from_netkeiba = bool(cards)
+        if from_netkeiba:
+            log.warning("JRA公式の出馬表が取れないので netkeiba の出馬表を使った（%dレース）", len(cards))
     if not cards:
         return {}
 
@@ -193,7 +206,7 @@ def collect_upcoming(fetcher: Fetcher, out_dir: Path) -> dict[date, int]:
     # その日のカードに入れる。無いと、モデルは学習では馬場を見ているのに
     # 本番だけ馬場が常に空になる（2026-08-08〜09-24 はそうだった）。
     try:
-        going_day, going = jra.current_going(fetcher)
+        going_day, going = (None, {}) if from_netkeiba else jra.current_going(fetcher)
     except (FetchError, ValueError) as exc:
         log.warning("現在の馬場状態を取れない: %s", exc)
         going_day, going = None, {}
