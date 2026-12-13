@@ -33,6 +33,10 @@ jobs:
           f = Fetcher(cache_dir=pathlib.Path(".cache"), use_cache=False)
           ids = sys.argv[1:]
           for n, rid in enumerate(ids):
+              if rid.startswith("i"):
+                  t = f.fetch(f"https://race.netkeiba.com/api/api_get_jra_odds.html?race_id={rid[1:]}&type=1&action=init", force=True)
+                  print("INIT", rid[1:], t[:90])
+                  continue
               if rid.startswith("o"):
                   rid = rid[1:]
                   for q in ["type=1&action=update", "type=1&action=init", "type=b1&action=init", "type=1"]:
