@@ -656,6 +656,55 @@ def predict_day(
     }
 
 
+def keep_started(payload: dict, data_dir: Path, now: datetime | None = None) -> int:
+    """発走時刻を過ぎたレースは、前回の予想と買い目をそのまま残す。
+
+    当日はオッズが出るのを待って朝に何度か予想を作り直す（2026-12-13 は
+    9時過ぎまでオッズが出ず、作り直しが要った）。作り直しが発走後に終わると、
+    もう買えない買い目に差し替わり、回顧がボードに出ていた買い目と食い違う。
+    前回が暫定（木曜の下見）なら残さない。戻り値は残したレース数。
+    """
+    if payload.get("provisional") or not payload.get("races"):
+        return 0
+    path = data_dir / f"{payload['date']}.json"
+    try:
+        old = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return 0
+    if old.get("provisional"):
+        return 0
+    now = now or datetime.now(timezone(timedelta(hours=9)))
+    old_races = {
+        r["race_id"]: r for r in old.get("races", []) if isinstance(r, dict) and "race_id" in r
+    }
+    kept = 0
+    for i, race in enumerate(payload["races"]):
+        prev = old_races.get(race["race_id"])
+        post = prev and prev.get("post_time")
+        if not post:
+            continue
+        hh, mm = (int(x) for x in post.split(":"))
+        start = datetime.fromisoformat(payload["date"]).replace(
+            hour=hh, minute=mm, tzinfo=timezone(timedelta(hours=9))
+        )
+        if now >= start:
+            payload["races"][i] = prev
+            kept += 1
+    if kept:
+        races = payload["races"]
+        s = payload["summary"]
+        bet = [r for r in races if r["bets"]]
+        s.update(
+            bet=len(bet), skipped=len(races) - len(bet),
+            spend=sum(r["spend"] for r in races),
+            spend_main=sum(r["spend"] for r in races if r["confidence"] != LONGSHOT_GRADE),
+            spend_longshot=sum(r["spend"] for r in races if r["confidence"] == LONGSHOT_GRADE),
+            by_confidence={g: sum(1 for r in races if r["confidence"] == g)
+                           for g in ("◎", "○", "△", "×", "?")},
+        )
+    return kept
+
+
 def save_predictions(store: Store, payload: dict) -> None:
     """予想と買い目を DB にも残す。回顧のときに突き合わせる。"""
     for race in payload["races"]:

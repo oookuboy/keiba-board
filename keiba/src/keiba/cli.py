@@ -234,6 +234,9 @@ def cmd_predict(args: argparse.Namespace) -> int:
             provisional=args.provisional, raw_dir=args.raw_dir,
             config_dir=args.config_dir,
         )
+        kept = predict.keep_started(payload, args.data_dir)
+        if kept:
+            log.info("発走時刻を過ぎた %d レースは前回の予想・買い目のまま残した", kept)
         predict.save_predictions(store, payload)
 
     s = payload["summary"]
