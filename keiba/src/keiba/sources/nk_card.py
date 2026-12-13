@@ -35,8 +35,10 @@ LIST_URL = "https://race.netkeiba.com/top/race_list_sub.html?kaisai_date={stamp}
 CARD_URL = "https://race.netkeiba.com/race/shutuba.html?race_id={race_id}"
 ODDS_URL = (
     "https://race.netkeiba.com/api/api_get_jra_odds.html"
-    "?race_id={race_id}&type=1&action=update"
+    "?race_id={race_id}&type=1&action=init"
 )
+# action=update は画面を開いたあとの「更新」で、1セッション5回までの制限がある
+# （"user update limit"、2026-12-13 実測）。画面を開いたときと同じ init を使う。
 
 RACE_ID_RE = re.compile(r"race_id=(\d{12})")
 HORSE_ID_RE = re.compile(r"/horse/(\d{10})")
