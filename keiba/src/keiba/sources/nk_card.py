@@ -290,8 +290,13 @@ def collect_racecards(
                 e.jockey = jockeys.get(e.jockey_id, e.jockey)
                 e.trainer = trainers.get(e.trainer_id, e.trainer)
             try:
-                odds = parse_odds(fetcher.fetch(ODDS_URL.format(race_id=race_id), force=True))
-            except FetchError:
+                raw_odds = fetcher.fetch(ODDS_URL.format(race_id=race_id), force=True)
+                odds = parse_odds(raw_odds)
+                if not odds:
+                    # 公開のオッズ API の返りだけを出す（会員情報は含まない）
+                    log.info("オッズなし %s: %s", race_id, raw_odds[:160])
+            except FetchError as exc:
+                log.warning("オッズを取れない %s: %s", race_id, exc)
                 odds = {}
             for e in card.entries:
                 if e.umaban in odds:
