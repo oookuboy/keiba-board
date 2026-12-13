@@ -40,7 +40,8 @@ jobs:
                           t = f.fetch(f"https://race.netkeiba.com/api/api_get_jra_odds.html?race_id={rid}&{q}", force=True)
                       except Exception as e:
                           print("ODDS", rid, q, "ERR", e); continue
-                      print("ODDS", rid, q, len(t), t[:300].replace("\n", " "))
+                      i = t.find('"odds"')
+                      print("ODDS", rid, q, len(t), t[i:i+600])
                   continue
               kind = "result" if rid.startswith("r") else "shutuba"
               rid = rid.lstrip("r")
