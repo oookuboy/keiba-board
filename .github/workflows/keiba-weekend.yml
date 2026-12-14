@@ -494,14 +494,22 @@ jobs:
                   state = "missing"
               else:
                   state = "provisional" if d.get("provisional") else "final"
-          # 走り終えた最後の開催日（last 以前で raw のある日）
+          # 走り終えて**着順が入っている**最後の開催日。着順の無い日（取り込めて
+          # いない日）で比べると、学び直しても日付が進まず毎回回り続けた（2026-12-13）。
+          import gzip
           days = sorted(
-              os.path.basename(f)[:10]
-              for f in glob.glob("keiba/raw/*/*.jsonl.gz")
-              if os.path.basename(f)[:10] <= last
+              (f for f in glob.glob("keiba/raw/*/*.jsonl.gz")
+               if os.path.basename(f)[:10] <= last),
+              reverse=True,
           )
+          done = ""
+          for f in days[:6]:
+              with gzip.open(f, "rt", encoding="utf-8") as fh:
+                  if any(json.loads(line).get("results") for line in fh):
+                      done = os.path.basename(f)[:10]
+                      break
           through = json.load(open("keiba/config/model.json")).get("trained_through") or ""
-          stale = "yes" if days and through < days[-1] else "no"
+          stale = "yes" if done and through < done else "no"
           print(state, stale)
           PY
           )"

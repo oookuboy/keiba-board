@@ -66,6 +66,7 @@ class Fetcher:
     # キャッシュを分ける識別子。ログイン後は "auth" を入れて未ログインぶんと隔離する
     cache_namespace: str = ""
     _last_request: dict[str, float] = field(default_factory=dict, init=False)
+    blocked_hosts: set[str] = field(default_factory=set, init=False)
     stats: dict[str, int] = field(
         default_factory=lambda: {"hit": 0, "miss": 0, "error": 0}, init=False
     )
@@ -152,6 +153,9 @@ class Fetcher:
 
     def _request(self, url: str, method: str, data: dict[str, str] | None) -> bytes:
         host = urlparse(url).netloc
+        if host in self.blocked_hosts:
+            self.stats["error"] += 1
+            raise FetchError(f"HTTP 403 を返したホストには出さない: {url}")
         last_error: Exception | None = None
 
         for attempt in range(self.max_retries):
@@ -168,6 +172,13 @@ class Fetcher:
                 # 404 はリトライしても無駄。存在しないレースIDを掃くとき普通に起きる。
                 if resp.status_code == 404:
                     raise FetchError(f"404 Not Found: {url}")
+                # 403 はサイト側の拒否。繰り返すと遮断が強まる（2026-12-12〜13、
+                # JRA公式・netkeiba がプログラムからのアクセスを拒否）。1回でやめ、
+                # 同じホストには以後この fetcher から出さない。
+                if resp.status_code == 403:
+                    self.blocked_hosts.add(host)
+                    self.stats["error"] += 1
+                    raise FetchError(f"HTTP 403: {url}")
                 last_error = FetchError(f"HTTP {resp.status_code}: {url}")
 
             backoff = 2**attempt
