@@ -275,6 +275,8 @@ async function boot(){
 async function renderHealth(){
   const box=document.getElementById("health");
   if(!box)return;
+  /* hidden 2026-12-19: free-data operation, owner decision */
+  box.hidden=true; return;
   let h;
   try{ h=await (await fetch("keiba/data/health.json",{cache:"no-cache"})).json(); }
   catch(e){ return; }
